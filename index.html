@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Legal Tools | Built for Jason Smith - JMS Inc.</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a1628;--charcoal:#1a2332;--gold:#c9a84c;--gold-light:#e4c76b;
+  --slate:#94a3b8;--white:#f8fafc;--dark-surface:#111827;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Source Sans 3',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;font-family:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem}
+
+/* ===== STICKY NAV ===== */
+#sticky-nav{position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(10,22,40,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.2);transform:translateY(-100%);transition:transform .3s ease}
+#sticky-nav.visible{transform:translateY(0)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto;padding:0 1rem;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-link{padding:14px 16px;font-size:.8rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;color:var(--slate);transition:color .2s,border-color .2s;border-bottom:2px solid transparent}
+.nav-link:hover,.nav-link.active{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-brand{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--gold);padding:14px 20px 14px 0;border-right:1px solid rgba(201,168,76,0.3);margin-right:8px;white-space:nowrap;font-weight:700}
+
+/* ===== HERO ===== */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('images/hero-bg.png') center/cover;opacity:.3}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,22,40,.92),rgba(26,35,50,.85))}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:2rem}
+.hero-badge{display:inline-block;padding:6px 20px;border:1px solid var(--gold);border-radius:100px;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;animation:fadeInUp .8s ease}
+.hero-title{font-family:'Libre Baskerville',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem;animation:fadeInUp .8s ease .2s both}
+.hero-title span{color:var(--gold);display:block}
+.hero-sub{font-size:clamp(1.1rem,2vw,1.4rem);color:var(--slate);max-width:650px;margin:0 auto 2.5rem;font-weight:300;animation:fadeInUp .8s ease .4s both}
+.hero-photo{width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);margin:0 auto 2rem;overflow:hidden;animation:fadeInUp .8s ease .1s both}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:2rem;animation:fadeInUp .8s ease .6s both}
+.hero-stat-num{font-family:'Libre Baskerville',serif;font-size:2.5rem;color:var(--gold);font-weight:700}
+.hero-stat-label{font-size:.8rem;color:var(--slate);text-transform:uppercase;letter-spacing:2px}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+.scroll-indicator svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:2}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+
+/* ===== SECTION REVEAL ===== */
+.tool-section{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.tool-section.revealed{opacity:1;transform:translateY(0)}
+
+/* ===== TOOL SECTION WRAPPER ===== */
+.tool-section{padding:80px 0;min-height:100vh;position:relative}
+.section-inner{max-width:1400px;margin:0 auto;padding:0 2rem}
+.section-label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:.5rem}
+.section-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1rem;line-height:1.2}
+.section-desc{font-size:1.1rem;max-width:600px;margin-bottom:2rem;opacity:.8}
+
+/* ===== TOOL 1: MATTER TRACKER - DASHBOARD DARK ===== */
+#tool-1{background:#0f172a}
+.mt-layout{display:grid;grid-template-columns:250px 1fr;gap:0;min-height:600px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.mt-sidebar{background:#1e293b;padding:24px;border-right:1px solid rgba(255,255,255,.06)}
+.mt-sidebar h3{font-size:.9rem;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:20px}
+.mt-filter{margin-bottom:16px}
+.mt-filter label{display:block;font-size:.75rem;color:var(--slate);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+.mt-filter select,.mt-filter input{width:100%;padding:8px 12px;background:#0f172a;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:white;font-size:.85rem}
+.mt-main{background:#0f172a;padding:24px}
+.mt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.mt-stat{background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:16px;text-align:center}
+.mt-stat .num{font-size:2rem;font-weight:700;color:var(--gold)}
+.mt-stat .label{font-size:.7rem;color:var(--slate);text-transform:uppercase;letter-spacing:1px}
+.mt-table{width:100%;border-collapse:collapse}
+.mt-table th{text-align:left;padding:10px 12px;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--slate);border-bottom:1px solid rgba(255,255,255,.06)}
+.mt-table td{padding:10px 12px;font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.03)}
+.mt-table tr:hover{background:rgba(201,168,76,.03)}
+.status-badge{padding:3px 10px;border-radius:100px;font-size:.7rem;font-weight:600;text-transform:uppercase}
+.status-active{background:rgba(34,197,94,.15);color:#22c55e}
+.status-pending{background:rgba(234,179,8,.15);color:#eab308}
+.status-closed{background:rgba(148,163,184,.15);color:#94a3b8}
+.status-urgent{background:rgba(239,68,68,.15);color:#ef4444}
+.priority-high{color:#ef4444}.priority-medium{color:#eab308}.priority-low{color:#22c55e}
+
+/* ===== TOOL 2: INSOLVENCY RISK - BLOOMBERG TERMINAL ===== */
+#tool-2{background:#000}
+.ir-terminal{background:#0a0a0a;border:1px solid #1a3a1a;border-radius:4px;padding:24px;font-family:'JetBrains Mono',monospace;overflow:hidden;position:relative}
+.ir-terminal::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,0,.015) 2px,rgba(0,255,0,.015) 4px);pointer-events:none}
+.ir-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a3a1a;padding-bottom:16px;margin-bottom:20px}
+.ir-header h2{color:#00ff88;font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+.ir-ticker{color:#ffaa00;font-size:.8rem;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.ir-input-row{display:flex;gap:12px;margin-bottom:20px}
+.ir-input{flex:1;background:#111;border:1px solid #1a3a1a;color:#00ff88;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:.9rem}
+.ir-input::placeholder{color:#335533}
+.ir-btn{background:#1a3a1a;color:#00ff88;padding:10px 24px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;font-weight:700;transition:background .2s}
+.ir-btn:hover{background:#2a5a2a}
+.ir-result{display:none}
+.ir-result.active{display:block}
+.ir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.ir-metric{border:1px solid #1a3a1a;padding:16px;text-align:center}
+.ir-metric .val{font-size:2rem;font-weight:700;margin-bottom:4px}
+.ir-metric .lbl{font-size:.65rem;color:#557755;text-transform:uppercase;letter-spacing:2px}
+.ir-risk-bar{height:8px;background:#111;border-radius:4px;margin-top:16px;overflow:hidden}
+.ir-risk-fill{height:100%;border-radius:4px;transition:width 1.5s ease;width:0}
+.ir-log{margin-top:16px;max-height:200px;overflow-y:auto;font-size:.75rem;color:#557755;line-height:1.8}
+.ir-log .line{opacity:0;animation:logIn .3s forwards}
+@keyframes logIn{to{opacity:1}}
+.risk-high{color:#ff4444}.risk-medium{color:#ffaa00}.risk-low{color:#00ff88}
+
+/* ===== TOOL 3: CONVEYANCING TIMELINE - APPLE MINIMAL ===== */
+#tool-3{background:#fafafa;color:#1d1d1f}
+.ct-card{background:white;border-radius:20px;box-shadow:0 4px 30px rgba(0,0,0,.06);padding:48px;max-width:900px;margin:0 auto}
+.ct-input-group{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.ct-input{padding:14px 18px;border:1px solid #e5e5e5;border-radius:12px;font-size:1rem;background:#fafafa;color:#1d1d1f;transition:border .2s}
+.ct-input:focus{outline:none;border-color:#0071e3}
+.ct-generate{background:#0071e3;color:white;padding:14px 32px;border-radius:12px;font-size:1rem;font-weight:600;transition:background .2s;width:100%}
+.ct-generate:hover{background:#0077ed}
+.ct-timeline{margin-top:32px;position:relative;padding-left:32px}
+.ct-timeline::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:#e5e5e5}
+.ct-step{position:relative;margin-bottom:28px;padding-left:20px}
+.ct-step::before{content:'';position:absolute;left:-25px;top:4px;width:14px;height:14px;border-radius:50%;background:white;border:2px solid #0071e3;z-index:1}
+.ct-step.complete::before{background:#0071e3;box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+.ct-step-title{font-weight:600;font-size:1rem;color:#1d1d1f}
+.ct-step-date{font-size:.85rem;color:#86868b;margin-top:2px}
+.ct-step-detail{font-size:.9rem;color:#6e6e73;margin-top:4px}
+
+/* ===== TOOL 4: CLIENT COMMS - EDITORIAL ===== */
+#tool-4{background:#fdf6e3;color:#2c2c2c}
+.cc-container{max-width:800px;margin:0 auto}
+.cc-select-group{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.cc-template-btn{padding:16px;border:2px solid #d4c5a0;border-radius:8px;background:transparent;text-align:left;transition:all .2s;color:#2c2c2c;font-family:'Playfair Display',serif}
+.cc-template-btn:hover,.cc-template-btn.selected{border-color:#8b7355;background:rgba(139,115,85,.08)}
+.cc-template-btn h4{font-size:1rem;margin-bottom:4px}
+.cc-template-btn p{font-size:.8rem;color:#8b7355;font-family:'Source Sans 3',sans-serif}
+.cc-fields{display:none;margin-bottom:24px}
+.cc-fields.active{display:block}
+.cc-field{margin-bottom:16px}
+.cc-field label{display:block;font-family:'Playfair Display',serif;font-size:.9rem;margin-bottom:6px;color:#5c4a2e}
+.cc-field input,.cc-field textarea,.cc-field select{width:100%;padding:12px 16px;border:1px solid #d4c5a0;border-radius:6px;background:white;color:#2c2c2c;font-size:.95rem}
+.cc-field textarea{min-height:100px;resize:vertical}
+.cc-gen-btn{background:#8b7355;color:white;padding:14px 32px;border-radius:6px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;width:100%;transition:background .2s}
+.cc-gen-btn:hover{background:#6e5a42}
+.cc-output{display:none;margin-top:24px;background:white;border:1px solid #d4c5a0;border-radius:8px;padding:32px;font-family:'Libre Baskerville',serif;font-size:.95rem;line-height:1.8;white-space:pre-wrap}
+.cc-output.active{display:block}
+
+/* ===== TOOL 5: BILLABLE HOURS - GRADIENT MESH ===== */
+#tool-5{background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);color:white;position:relative;overflow:hidden}
+#tool-5::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);top:-200px;right:-200px;border-radius:50%}
+#tool-5::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);bottom:-100px;left:-100px;border-radius:50%}
+.bh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:1}
+.bh-card{background:rgba(255,255,255,.12);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:24px}
+.bh-card.wide{grid-column:span 2}
+.bh-card h3{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;opacity:.8;margin-bottom:12px}
+.bh-big-num{font-size:2.5rem;font-weight:800}
+.bh-chart-wrap{height:250px;position:relative}
+
+/* ===== TOOL 6: LEGAL RESEARCH - RETRO TERMINAL ===== */
+#tool-6{background:#0a0a0a;color:#00ff00;font-family:'JetBrains Mono',monospace;position:relative}
+#tool-6::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(0,255,0,.03) 1px,rgba(0,255,0,.03) 2px);pointer-events:none;z-index:1}
+.lr-terminal{background:#0d0d0d;border:2px solid #003300;border-radius:4px;padding:24px;position:relative;z-index:2;max-width:900px;margin:0 auto;min-height:500px}
+.lr-prompt{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+.lr-prompt span{color:#00ff00;white-space:nowrap}
+.lr-input{background:transparent;border:none;color:#00ff00;flex:1;font-family:'JetBrains Mono',monospace;font-size:.9rem;outline:none;caret-color:#00ff00}
+.lr-submit{background:#003300;color:#00ff00;padding:8px 20px;font-family:'JetBrains Mono',monospace;border:1px solid #005500;text-transform:uppercase;font-size:.75rem}
+.lr-output{margin-top:16px;font-size:.85rem;line-height:1.8;color:#00cc00}
+.lr-output .heading{color:#00ff88;font-weight:700;margin-top:16px}
+.lr-output .cite{color:#ffaa00}
+.lr-output .warn{color:#ff6600}
+.lr-cursor{display:inline-block;width:8px;height:16px;background:#00ff00;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ===== TOOL 7: PROPERTY CALC - GLASSMORPHISM ===== */
+#tool-7{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);position:relative;overflow:hidden}
+#tool-7 .glass-orb{position:absolute;border-radius:50%;filter:blur(60px)}
+#tool-7 .orb1{width:400px;height:400px;background:#e94560;opacity:.15;top:-100px;right:-100px}
+#tool-7 .orb2{width:300px;height:300px;background:#0f3460;opacity:.3;bottom:-50px;left:-50px}
+.pc-card{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:40px;max-width:700px;margin:0 auto;position:relative;z-index:1}
+.pc-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.pc-field label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.6);margin-bottom:6px}
+.pc-field input,.pc-field select{width:100%;padding:12px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:white;font-size:1rem}
+.pc-calc-btn{width:100%;padding:14px;background:linear-gradient(135deg,#e94560,#c23152);border-radius:12px;color:white;font-size:1rem;font-weight:600;transition:transform .2s;margin-top:8px}
+.pc-calc-btn:hover{transform:scale(1.02)}
+.pc-results{display:none;margin-top:24px}
+.pc-results.active{display:block}
+.pc-result-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.pc-result-row .item{color:rgba(255,255,255,.7)}
+.pc-result-row .amount{font-weight:700;color:white}
+.pc-result-total{display:flex;justify-content:space-between;padding:16px 0;margin-top:8px;font-size:1.3rem;font-weight:700;color:#e94560}
+
+/* ===== TOOL 8: DECEASED ESTATE - MATERIAL 3 ===== */
+#tool-8{background:#fffbfe;color:#1c1b1f}
+.de-card{background:#f3edf7;border-radius:28px;padding:40px;max-width:800px;margin:0 auto}
+.de-progress{display:flex;gap:4px;margin-bottom:32px}
+.de-progress-step{flex:1;height:4px;border-radius:2px;background:#d0bcff;transition:background .3s}
+.de-progress-step.active{background:#6750a4}
+.de-phase{margin-bottom:24px}
+.de-phase-title{display:flex;align-items:center;gap:12px;font-size:1.1rem;font-weight:600;color:#6750a4;margin-bottom:12px;cursor:pointer;padding:12px 16px;background:#eaddff;border-radius:16px;transition:background .2s}
+.de-phase-title:hover{background:#d0bcff}
+.de-phase-title .num{width:32px;height:32px;border-radius:50%;background:#6750a4;color:white;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.de-checklist{padding-left:56px;display:none}
+.de-checklist.open{display:block}
+.de-check-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(103,80,164,.08)}
+.de-check-item input[type="checkbox"]{width:20px;height:20px;accent-color:#6750a4;margin-top:2px;flex-shrink:0}
+.de-check-item .text{font-size:.9rem}
+.de-check-item .doc{font-size:.75rem;color:#6750a4;margin-top:2px}
+.de-status-bar{background:#6750a4;color:white;border-radius:16px;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+
+/* ===== TOOL 9: COMPETITOR INTEL - DATA VIZ ===== */
+#tool-9{background:#0f172a;color:white}
+.ci-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.ci-card{background:#1e293b;border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,.05)}
+.ci-card.full{grid-column:1/-1}
+.ci-card h3{font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--slate);margin-bottom:16px}
+.ci-firm{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.ci-firm-name{font-weight:600}
+.ci-firm-size{color:var(--slate);font-size:.85rem}
+.ci-bar-chart{display:flex;flex-direction:column;gap:8px}
+.ci-bar-row{display:flex;align-items:center;gap:12px}
+.ci-bar-label{width:120px;font-size:.8rem;color:var(--slate);text-align:right;flex-shrink:0}
+.ci-bar{flex:1;height:24px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.ci-bar-fill{height:100%;border-radius:4px;transition:width 1s ease;width:0}
+.ci-bar-val{width:50px;font-size:.8rem;font-weight:600}
+.ci-chart-wrap{height:250px}
+
+/* ===== TOOL 10: TEAM HUB - NEO-BRUTALIST ===== */
+#tool-10{background:#fffef0;color:#000}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tp-card{background:white;border:3px solid #000;border-radius:0;padding:20px;box-shadow:6px 6px 0 #000;transition:transform .2s,box-shadow .2s}
+.tp-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}
+.tp-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.tp-name{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700}
+.tp-role{display:inline-block;padding:2px 10px;background:#fbbf24;font-size:.7rem;font-weight:700;text-transform:uppercase}
+.tp-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.tp-stat{background:#f0f0f0;border:2px solid #000;padding:8px;text-align:center}
+.tp-stat .num{font-size:1.3rem;font-weight:800;font-family:'Space Grotesk',sans-serif}
+.tp-stat .lbl{font-size:.6rem;text-transform:uppercase;letter-spacing:1px}
+.tp-skills{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tp-skill{padding:3px 8px;background:#000;color:#fbbf24;font-size:.65rem;font-weight:700;text-transform:uppercase}
+.tp-cpd{margin-top:12px}
+.tp-cpd-bar{height:8px;background:#e0e0e0;border:2px solid #000}
+.tp-cpd-fill{height:100%;background:#22c55e}
+.tp-cpd-label{font-size:.7rem;margin-top:4px;font-weight:600}
+
+/* ===== FOOTER ===== */
+#footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:60px 2rem;text-align:center}
+.footer-text{font-family:'Libre Baskerville',serif;font-size:1.2rem;color:var(--slate);margin-bottom:8px}
+.footer-text span{color:var(--gold)}
+.footer-sub{font-size:.85rem;color:rgba(148,163,184,.6)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .mt-layout{grid-template-columns:1fr}
+  .mt-stats{grid-template-columns:repeat(2,1fr)}
+  .mt-table{font-size:.75rem}
+  .mt-table th:nth-child(n+5),.mt-table td:nth-child(n+5){display:none}
+  .ct-input-group{grid-template-columns:1fr}
+  .pc-row{grid-template-columns:1fr}
+  .bh-grid{grid-template-columns:1fr}
+  .bh-card.wide{grid-column:span 1}
+  .ci-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;gap:1rem}
+  .ir-grid{grid-template-columns:1fr}
+  .ir-input-row{flex-direction:column}
+  .cc-select-group{grid-template-columns:1fr}
+  .tp-grid{grid-template-columns:1fr}
+  .section-inner{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav id="sticky-nav">
+<div class="nav-inner">
+<a href="#hero" class="nav-brand">JMS AI</a>
+<a href="#tool-1" class="nav-link">Matters</a>
+<a href="#tool-2" class="nav-link">Insolvency</a>
+<a href="#tool-3" class="nav-link">Conveyancing</a>
+<a href="#tool-4" class="nav-link">Comms</a>
+<a href="#tool-5" class="nav-link">Revenue</a>
+<a href="#tool-6" class="nav-link">Research</a>
+<a href="#tool-7" class="nav-link">Calculator</a>
+<a href="#tool-8" class="nav-link">Estates</a>
+<a href="#tool-9" class="nav-link">Intel</a>
+<a href="#tool-10" class="nav-link">Team</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-bg"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<div class="hero-photo"><img src="images/jason-smith.jpg" alt="Jason Smith"></div>
+<div class="hero-badge">Exclusively Built for JMS Inc.</div>
+<h1 class="hero-title">Built for <span>Jason Smith</span></h1>
+<p class="hero-sub">10 AI-powered tools designed to transform how JMS Inc. Attorneys manages litigation, conveyancing, and client relationships across South Africa.</p>
+<div class="hero-stats">
+<div><div class="hero-stat-num">10</div><div class="hero-stat-label">AI Tools</div></div>
+<div><div class="hero-stat-num">3</div><div class="hero-stat-label">Offices</div></div>
+<div><div class="hero-stat-num">20+</div><div class="hero-stat-label">Years Experience</div></div>
+</div>
+</div>
+<div class="scroll-indicator"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div>
+</section>
+
+<!-- TOOL 1: MATTER TRACKER -->
+<section id="tool-1" class="tool-section">
+<div class="section-inner">
+<div class="section-label" style="color:var(--gold)">Tool 01</div>
+<div class="section-title" style="color:white">Matter Tracker Dashboard</div>
+<p class="section-desc" style="color:var(--slate)">Track all active litigation and conveyancing matters across JMS offices in Johannesburg, Cape Town, and Durban.</p>
+<div class="mt-layout">
+<div class="mt-sidebar">
+<h3>Filters</h3>
+<div class="mt-filter"><label>Office</label><select id="mt-office"><option value="all">All Offices</option><option>Johannesburg</option><option>Cape Town</option><option>Durban</option></select></div>
+<div class="mt-filter"><label>Type</label><select id="mt-type"><option value="all">All Types</option><option>Litigation</option><option>Conveyancing</option><option>Insolvency</option><option>Commercial</option><option>Estates</option></select></div>
+<div class="mt-filter"><label>Attorney</label><select id="mt-attorney"><option value="all">All Attorneys</option><option>Jason Smith</option><option>Grant Filippa</option><option>Kerry Vinokur</option><option>Michelle Da Costa</option><option>Melinda Van Der Walt</option><option>Thabo Thobela</option></select></div>
+<div class="mt-filter"><label>Status</label><select id="mt-status"><option value="all">All Statuses</option><option>Active</option><option>Pending</option><option>Urgent</option><option>Closed</option></select></div>
+<div class="mt-filter"><label>Search</label><input type="text" id="mt-search" placeholder="Client or matter..."></div>
+</div>
+<div class="mt-main">
+<div class="mt-stats">
+<div class="mt-stat"><div class="num" id="mt-total">0</div><div class="label">Total Matters</div></div>
+<div class="mt-stat"><div class="num" id="mt-active-count">0</div><div class="label">Active</div></div>
+<div class="mt-stat"><div class="num" id="mt-urgent-count">0</div><div class="label">Urgent</div></div>
+<div class="mt-stat"><div class="num" id="mt-value">R0</div><div class="label">Total Value</div></div>
+</div>
+<div style="overflow-x:auto">
+<table class="mt-table">
+<thead><tr><th>Matter</th><th>Client</th><th>Type</th><th>Attorney</th><th>Office</th><th>Status</th><th>Deadline</th><th>Value</th></tr></thead>
+<tbody id="mt-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TOOL 2: INSOLVENCY RISK -->
+<section id="tool-2" class="tool-section">
+<div class="section-inner">
+<div class="section-label" style="color:#00ff88">Tool 02</div>
+<div class="section-title" style="color:#00ff88;font-family:'JetBrains Mono',monospace;font-size:clamp(1.5rem,3vw,2.2rem)">Insolvency Risk Analyzer</div>
+<p class="section-desc" style="color:#557755;font-family:'JetBrains Mono',monospace;font-size:.9rem">Analyze company financial health against National Credit Act and Companies Act indicators.</p>
+<div class="ir-terminal">
+<div class="ir-header">
+<h2>JMS RISK TERMINAL v2.1</h2>
+<span class="ir-ticker">LIVE | JSE ALSI: 78,432.17</span>
+</div>
+<div class="ir-input-row">
+<input class="ir-input" id="ir-company" placeholder="Enter company name or registration number...">
+<button class="ir-btn" onclick="analyzeRisk()">ANALYZE</button>
+</div>
+<div class="ir-result" id="ir-result">
+<div id="ir-log" class="ir-log"></div>
+<div class="ir-grid" id="ir-metrics"></div>
+<div class="ir-risk-bar"><div class="ir-risk-fill" id="ir-risk-fill"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TOOL 3: CONVEYANCING TIMELINE -->
+<section id="tool-3" class="tool-section">
+<div class="section-inner">
+<div class="section-label" style="color:#86868b">Tool 03</div>
+<div class="section-title" style="color:#1d1d1f;font-family:'Source Sans 3',sans-serif;font-weight:700">Conveyancing Timeline Generator</div>
+<p class="section-desc" style="color:#6e6e73">Generate a complete property transfer timeline with milestones, estimated dates, and FICA requirements.</p>
+<div class="ct-card">
+<div class="ct-input-group">
+<input class="ct-input" id="ct-address" placeholder="Property address">
+<input class="ct-input" id="ct-value" placeholder="Purchase price (e.g., 2500000)">
+<select class="ct-input" id="ct-type"><option>Residential</option><option>Commercial</option><option>Sectional Title</option></select>
+<select class="ct-input" id="ct-bond"><option>Cash Purchase</option><option>With Bond</option></select>
+</div>
+<button class="ct-generate" onclick="generateTimeline()">Generate Timeline</button>
+<div class="ct-timeline" id="ct-timeline"></div>
+</div>
+</div>
+</section>
+
+<!-- TOOL 4: CLIENT COMMS -->
+<section id="tool-4" class="tool-section">
+<div class="section-inner">
+<div class="section-label" style="color:#8b7355;font-family:'Playfair Display',serif;font-style:italic">Tool 04</div>
+<div class="section-title" style="color:#2c2c2c;font-family:'Playfair Display',serif">Client Communication Drafter</div>
+<p class="section-desc" style="color:#5c4a2e;font-family:'Source Sans 3',sans-serif">Generate professional legal correspondence tailored to JMS Inc. standards.</p>
+<div class="cc-container">
+<div class="cc-select-group">
+<button class="cc-template-btn" onclick="selectTemplate('demand')"><h4>Demand Letter</h4><p>Formal demand for payment or compliance</p></button>
+<button class="cc-template-btn" onclick="selectTemplate('progress')"><h4>Progress Update</h4><p>Client matter status communication</p></button>
+<button class="cc-template-btn" onclick="selectTemplate('settlement')"><h4>Settlement Proposal</h4><p>Terms of settlement offer</p></button>
+<button class="cc-template-btn" onclick="selectTemplate('estate')"><h4>Estate Notification</h4><p>Deceased estate beneficiary notice</p></button>
+</div>
+<div class="cc-fields" id="cc-fields"></div>
+<div class="cc-output" id="cc-output"></div>
+</div>
+</div>
+</section>
+
+<!-- TOOL 5: BILLABLE HOURS -->
+<section id="tool-5" class="tool-section">
+<div class="section-inner" style="position:relative;z-index:1">
+<div class="section-label" style="color:rgba(255,255,255,.7)">Tool 05</div>
+<div class="section-title" style="font-family:'Inter',sans-serif;font-weight:800">Billable Hours & Revenue Intelligence</div>
+<p class="section-desc" style="color:rgba(255,255,255,.7)">Real-time analytics on attorney utilization, practice area revenue, and billing trends.</p>
+<div class="bh-grid">
+<div class="bh-card"><h3>Total Revenue (YTD)</h3><div class="bh-big-num">R 14.2M</div><div style="color:rgba(255,255,255,.6);margin-top:4px">+18% vs prior year</div></div>
+<div class="bh-card"><h3>Avg Utilization</h3><div class="bh-big-num">78%</div><div style="color:rgba(255,255,255,.6);margin-top:4px">Target: 80%</div></div>
+<div class="bh-card"><h3>Outstanding Fees</h3><div class="bh-big-num">R 3.1M</div><div style="color:rgba(255,255,255,.6);margin-top:4px">42 invoices pending</div></div>
+<div class="bh-card wide"><h3>Monthly Revenue by Practice Area</h3><div class="bh-chart-wrap"><canvas id="bh-chart-revenue"></canvas></div></div>
+<div class="bh-card"><h3>Attorney Utilization</h3><div class="bh-chart-wrap"><canvas id="bh-chart-util"></canvas></div></div>
+</div>
+</div>
+</section>
+
+<!-- TOOL 6: LEGAL RESEARCH -->
+<section id="tool-6" class="tool-section">
+<div class="section-inner">
+<div class="section-label" style="color:#005500">Tool 06</div>
+<div class="section-title" style="color:#00ff88;font-family:'JetBrains Mono',monospace;font-size:clamp(1.3rem,3vw,2rem)">Legal Research Assistant</div>
+<p class="section-desc" style="color:#337733;font-family:'JetBrains Mono',monospace;font-size:.85rem">Query SA legislation, case law, and get structured legal analysis.</p>
+<div class="lr-terminal">
+<div style="color:#005500;margin-bottom:16px;font-size:.75rem">JMS LEGAL RESEARCH TERMINAL v3.0 | DATABASE: SA LEGISLATION + CASE LAW<br>TYPE YOUR QUERY AND PRESS ENTER OR CLICK EXECUTE</div>
+<div class="lr-prompt">
+<span>jms@research:~$</span>
+<input class="lr-input" id="lr-input" placeholder="e.g., What are the requirements for a valid will under SA law?" onkeydown="if(event.key==='Enter')legalResearch()">
+</div>
+<button class="lr-submit" onclick="legalResearch()">EXECUTE</button>
+<div class="lr-output" id="lr-output"></div>
+</div>
+</div>
+</section>
+
+<!-- TOOL 7: PROPERTY CALCULATOR -->
+<section id="tool-7" class="tool-section">
+<div class="glass-orb orb1"></div>
+<div class="glass-orb orb2"></div>
+<div class="section-inner">
+<div class="section-label" style="color:rgba(255,255,255,.5)">Tool 07</div>
+<div class="section-title" style="font-family:'Inter',sans-serif;font-weight:700">Property Transfer Cost Calculator</div>
+<p class="section-desc" style="color:rgba(255,255,255,.5)">Calculate all costs for SA property transfers including transfer duty, conveyancing fees, and disbursements.</p>
+<div class="pc-card">
+<div class="pc-row">
+<div class="pc-field"><label>Purchase Price (R)</label><input type="number" id="pc-price" placeholder="e.g., 2500000"></div>
+<div class="pc-field"><label>Property Type</label><select id="pc-type"><option>Residential</option><option>Commercial</option><option>Sectional Title</option></select></div>
+</div>
+<div class="pc-row">
+<div class="pc-field"><label>VAT Vendor?</label><select id="pc-vat"><option>No</option><option>Yes</option></select></div>
+<div class="pc-field"><label>Bond Amount (R)</label><input type="number" id="pc-bond" placeholder="0 for cash"></div>
+</div>
+<button class="pc-calc-btn" onclick="calcTransfer()">Calculate Total Costs</button>
+<div class="pc-results" id="pc-results"></div>
+</div>
+</div>
+</section>
+
+<!-- TOOL 8: DECEASED ESTATE -->
+<section id="tool-8" class="tool-section">
+<div class="section-inner">
+<div class="section-label" style="color:#6750a4">Tool 08</div>
+<div class="section-title" style="color:#1c1b1f;font-family:'Source Sans 3',sans-serif;font-weight:700">Deceased Estate Workflow Manager</div>
+<p class="section-desc" style="color:#49454f">Step-by-step estate administration from death notification through to final distribution.</p>
+<div class="de-card" id="de-card"></div>
+</div>
+</section>
+
+<!-- TOOL 9: COMPETITOR INTEL -->
+<section id="tool-9" class="tool-section">
+<div class="section-inner">
+<div class="section-label" style="color:var(--gold)">Tool 09</div>
+<div class="section-title" style="color:white;font-family:'Inter',sans-serif;font-weight:800">Competitor & Market Intelligence</div>
+<p class="section-desc" style="color:var(--slate)">Johannesburg legal market analysis with competitor benchmarking and practice area trends.</p>
+<div class="ci-grid">
+<div class="ci-card"><h3>Competitor Firms</h3><div id="ci-firms"></div></div>
+<div class="ci-card"><h3>Market Share by Practice Area</h3><div class="ci-chart-wrap"><canvas id="ci-chart-share"></canvas></div></div>
+<div class="ci-card full"><h3>Fee Benchmarks (R/hour by Practice Area)</h3><div class="ci-bar-chart" id="ci-bars"></div></div>
+<div class="ci-card"><h3>Client Sector Distribution</h3><div class="ci-chart-wrap"><canvas id="ci-chart-sector"></canvas></div></div>
+<div class="ci-card"><h3>Growth Trends</h3><div class="ci-chart-wrap"><canvas id="ci-chart-growth"></canvas></div></div>
+</div>
+</div>
+</section>
+
+<!-- TOOL 10: TEAM HUB -->
+<section id="tool-10" class="tool-section">
+<div class="section-inner">
+<div class="section-label" style="color:#000;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.9rem">TOOL 10</div>
+<div class="section-title" style="color:#000;font-family:'Space Grotesk',sans-serif;font-weight:700;border-bottom:4px solid #000;display:inline-block;padding-bottom:4px">Team Performance & Development Hub</div>
+<p class="section-desc" style="color:#333;font-family:'Space Grotesk',sans-serif">Attorney profiles, CPD tracking, case analytics, and skills matrix across JMS directors.</p>
+<div class="tp-grid" id="tp-grid"></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+<div class="footer-text">Powered by AI. <span>Built by Aaron.</span></div>
+<div class="footer-sub">A personalized showcase of AI capabilities for JMS Inc. Attorneys, Conveyancers and Notaries</div>
+<div style="margin-top:24px"><a href="mailto:aaronlibfeld@gmail.com" style="color:var(--gold);font-size:.9rem;border:1px solid var(--gold);padding:10px 28px;border-radius:100px;transition:all .2s;display:inline-block">Get in Touch</a></div>
+</footer>
+
+<script>
+// ===== SCROLL REVEAL & NAV =====
+const nav = document.getElementById('sticky-nav');
+const sections = document.querySelectorAll('.tool-section');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('visible', window.scrollY > window.innerHeight * 0.5);
+  sections.forEach(s => {
+    if (s.getBoundingClientRect().top < window.innerHeight * 0.8) s.classList.add('revealed');
+  });
+  // Active nav
+  let current = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+});
+
+// ===== TOOL 1: MATTER TRACKER =====
+const matters = [
+  {ref:'JMS/2025/LIT/001',client:'Nedbank Ltd',type:'Litigation',attorney:'Jason Smith',office:'Johannesburg',status:'Active',deadline:'2025-03-15',value:2500000,desc:'Recovery action - breach of loan agreement'},
+  {ref:'JMS/2025/CON/012',client:'Growthpoint Properties',type:'Conveyancing',attorney:'Michelle Da Costa',office:'Johannesburg',status:'Active',deadline:'2025-02-28',value:15000000,desc:'Commercial property transfer - Sandton'},
+  {ref:'JMS/2025/INS/003',client:'ABSA Bank',type:'Insolvency',attorney:'Grant Filippa',office:'Johannesburg',status:'Urgent',deadline:'2025-02-20',value:8500000,desc:'Liquidation application - s344 Companies Act'},
+  {ref:'JMS/2025/LIT/004',client:'Standard Bank',type:'Litigation',attorney:'Kerry Vinokur',office:'Cape Town',status:'Active',deadline:'2025-04-10',value:3200000,desc:'Mortgage default proceedings'},
+  {ref:'JMS/2025/EST/005',client:'Van der Merwe Family',type:'Estates',attorney:'Thabo Thobela',office:'Durban',status:'Pending',deadline:'2025-03-30',value:4800000,desc:'Deceased estate administration - Master\'s ref L1234/2025'},
+  {ref:'JMS/2025/COM/006',client:'Sasol Ltd',type:'Commercial',attorney:'Jason Smith',office:'Johannesburg',status:'Active',deadline:'2025-05-15',value:1200000,desc:'Commercial lease agreement drafting'},
+  {ref:'JMS/2025/CON/007',client:'Redefine Properties',type:'Conveyancing',attorney:'Michelle Da Costa',office:'Cape Town',status:'Active',deadline:'2025-03-20',value:22000000,desc:'Sectional title development registration'},
+  {ref:'JMS/2025/LIT/008',client:'FNB',type:'Litigation',attorney:'Melinda Van Der Walt',office:'Johannesburg',status:'Urgent',deadline:'2025-02-18',value:5600000,desc:'Urgent interdict application - NCA s129'},
+  {ref:'JMS/2025/INS/009',client:'Investec Bank',type:'Insolvency',attorney:'Grant Filippa',office:'Johannesburg',status:'Active',deadline:'2025-04-25',value:12000000,desc:'Business rescue - s131 application'},
+  {ref:'JMS/2025/CON/010',client:'Balwin Properties',type:'Conveyancing',attorney:'Michelle Da Costa',office:'Durban',status:'Pending',deadline:'2025-06-01',value:3500000,desc:'Residential transfer - La Lucia'},
+  {ref:'JMS/2025/LIT/011',client:'Capitec Bank',type:'Litigation',attorney:'Kerry Vinokur',office:'Johannesburg',status:'Active',deadline:'2025-03-28',value:1800000,desc:'Debt recovery - multiple debtors'},
+  {ref:'JMS/2025/COM/013',client:'Discovery Ltd',type:'Commercial',attorney:'Jason Smith',office:'Johannesburg',status:'Active',deadline:'2025-04-15',value:950000,desc:'Service level agreement review'},
+  {ref:'JMS/2025/EST/014',client:'Naidoo Estate',type:'Estates',attorney:'Thabo Thobela',office:'Durban',status:'Active',deadline:'2025-05-30',value:6200000,desc:'Contested will - s2C Wills Act'},
+  {ref:'JMS/2025/LIT/015',client:'Woolworths Holdings',type:'Litigation',attorney:'Melinda Van Der Walt',office:'Cape Town',status:'Pending',deadline:'2025-07-10',value:2100000,desc:'Commercial dispute - breach of contract'},
+  {ref:'JMS/2025/INS/016',client:'African Bank',type:'Insolvency',attorney:'Grant Filippa',office:'Johannesburg',status:'Urgent',deadline:'2025-02-22',value:18000000,desc:'Compulsory sequestration - multiple estates'},
+  {ref:'JMS/2025/CON/017',client:'Attacq Ltd',type:'Conveyancing',attorney:'Michelle Da Costa',office:'Johannesburg',status:'Active',deadline:'2025-04-05',value:45000000,desc:'Mall of Africa unit transfer'},
+  {ref:'JMS/2025/LIT/018',client:'Old Mutual',type:'Litigation',attorney:'Jason Smith',office:'Cape Town',status:'Active',deadline:'2025-05-20',value:7800000,desc:'Insurance dispute - policy interpretation'},
+];
+
+function renderMatters() {
+  const office = document.getElementById('mt-office').value;
+  const type = document.getElementById('mt-type').value;
+  const attorney = document.getElementById('mt-attorney').value;
+  const status = document.getElementById('mt-status').value;
+  const search = document.getElementById('mt-search').value.toLowerCase();
+  let filtered = matters.filter(m => {
+    if (office !== 'all' && m.office !== office) return false;
+    if (type !== 'all' && m.type !== type) return false;
+    if (attorney !== 'all' && m.attorney !== attorney) return false;
+    if (status !== 'all' && m.status !== status) return false;
+    if (search && !m.client.toLowerCase().includes(search) && !m.ref.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  document.getElementById('mt-total').textContent = filtered.length;
+  document.getElementById('mt-active-count').textContent = filtered.filter(m=>m.status==='Active').length;
+  document.getElementById('mt-urgent-count').textContent = filtered.filter(m=>m.status==='Urgent').length;
+  const total = filtered.reduce((s,m)=>s+m.value,0);
+  document.getElementById('mt-value').textContent = 'R'+total.toLocaleString();
+  document.getElementById('mt-body').innerHTML = filtered.map(m => `<tr>
+    <td style="font-weight:600;color:var(--gold)">${m.ref}</td>
+    <td>${m.client}</td>
+    <td>${m.type}</td>
+    <td>${m.attorney}</td>
+    <td>${m.office}</td>
+    <td><span class="status-badge status-${m.status.toLowerCase()}">${m.status}</span></td>
+    <td>${m.deadline}</td>
+    <td style="font-weight:600">R${m.value.toLocaleString()}</td>
+  </tr>`).join('');
+}
+['mt-office','mt-type','mt-attorney','mt-status','mt-search'].forEach(id => {
+  document.getElementById(id).addEventListener(id==='mt-search'?'input':'change', renderMatters);
+});
+renderMatters();
+
+// ===== TOOL 2: INSOLVENCY RISK =====
+function analyzeRisk() {
+  const company = document.getElementById('ir-company').value || 'Steinhoff International Holdings';
+  const result = document.getElementById('ir-result');
+  const log = document.getElementById('ir-log');
+  const metrics = document.getElementById('ir-metrics');
+  result.classList.add('active');
+  log.innerHTML = '';
+  metrics.innerHTML = '';
+  const riskScore = Math.floor(Math.random()*40)+45;
+  const lines = [
+    `> Querying CIPC database for "${company}"...`,
+    `> Company registration verified: 2005/012345/06`,
+    `> Pulling financial statements from XBRL repository...`,
+    `> Analyzing debt-to-equity ratio... 2.4:1 [ELEVATED]`,
+    `> Current ratio: 0.8 [BELOW THRESHOLD]`,
+    `> Checking National Credit Act compliance...`,
+    `> NCA s79 assessment: Credit agreements flagged (3)`,
+    `> Companies Act s344(f) analysis: Technical insolvency indicators present`,
+    `> Cross-referencing High Court judgments...`,
+    `> 2 adverse judgments found (Gauteng Division)`,
+    `> Checking business rescue history... None filed`,
+    `> Calculating composite risk score...`,
+    `> ANALYSIS COMPLETE`
+  ];
+  lines.forEach((line, i) => {
+    setTimeout(() => {
+      log.innerHTML += `<div class="line" style="animation-delay:${i*0.05}s">${line}</div>`;
+      log.scrollTop = log.scrollHeight;
+      if (i === lines.length - 1) {
+        const riskClass = riskScore > 70 ? 'risk-high' : riskScore > 40 ? 'risk-medium' : 'risk-low';
+        const riskColor = riskScore > 70 ? '#ff4444' : riskScore > 40 ? '#ffaa00' : '#00ff88';
+        metrics.innerHTML = `
+          <div class="ir-metric"><div class="val ${riskClass}">${riskScore}</div><div class="lbl">Risk Score /100</div></div>
+          <div class="ir-metric"><div class="val" style="color:#ffaa00">2.4:1</div><div class="lbl">Debt/Equity</div></div>
+          <div class="ir-metric"><div class="val" style="color:#ff4444">0.8</div><div class="lbl">Current Ratio</div></div>
+          <div class="ir-metric"><div class="val" style="color:#ffaa00">3</div><div class="lbl">NCA Flags</div></div>
+          <div class="ir-metric"><div class="val" style="color:#ff4444">2</div><div class="lbl">Court Judgments</div></div>
+          <div class="ir-metric"><div class="val" style="color:#00ff88">None</div><div class="lbl">Rescue Filed</div></div>
+        `;
+        document.getElementById('ir-risk-fill').style.width = riskScore + '%';
+        document.getElementById('ir-risk-fill').style.background = riskColor;
+      }
+    }, i * 300);
+  });
+}
+
+// ===== TOOL 3: CONVEYANCING TIMELINE =====
+function generateTimeline() {
+  const address = document.getElementById('ct-address').value || '42 Jan Smuts Avenue, Rosebank';
+  const value = document.getElementById('ct-value').value || '2500000';
+  const type = document.getElementById('ct-type').value;
+  const bond = document.getElementById('ct-bond').value;
+  const today = new Date();
+  const addDays = (d, n) => { const r = new Date(d); r.setDate(r.getDate()+n); return r.toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'}) };
+  const steps = [
+    {title:'Offer to Purchase Signed',date:addDays(today,0),detail:'Sale agreement executed. Suspensive conditions apply.',complete:true},
+    {title:'FICA Documentation Collected',date:addDays(today,3),detail:'ID documents, proof of address, source of funds declaration required from buyer and seller.',complete:true},
+    {title:'Bond Application Submitted',date:addDays(today,5),detail:bond==='With Bond'?'Application lodged with bank. Estimated 5-10 business days for approval.':'N/A - Cash purchase',complete:bond!=='With Bond'},
+    {title:'Bond Approval Received',date:addDays(today,15),detail:'Bank grants in-principle approval. Bond attorney appointed.',complete:false},
+    {title:'Transfer Documents Prepared',date:addDays(today,20),detail:'Deed of transfer, power of attorney drafted by JMS Inc. conveyancing department.',complete:false},
+    {title:'Rates Clearance Applied',date:addDays(today,22),detail:'Application to '+(address.includes('Cape Town')?'City of Cape Town':'City of Johannesburg')+' for rates clearance certificate.',complete:false},
+    {title:'Rates Clearance Received',date:addDays(today,42),detail:'Municipal rates clearance certificate issued. Valid for 120 days.',complete:false},
+    {title:'Transfer Duty Receipt',date:addDays(today,45),detail:'Transfer duty of R'+(calcDuty(parseInt(value))).toLocaleString()+' paid to SARS. Receipt obtained.',complete:false},
+    {title:'Documents Lodged at Deeds Office',date:addDays(today,50),detail:'All documents lodged at the '+(address.includes('Cape Town')?'Cape Town':'Pretoria')+' Deeds Office.',complete:false},
+    {title:'Deeds Office Examination',date:addDays(today,57),detail:'Documents examined by Deeds Office examiners. Preparation period.',complete:false},
+    {title:'Registration',date:addDays(today,64),detail:'Property transferred into buyer\'s name. New title deed issued.',complete:false},
+    {title:'Funds Distribution',date:addDays(today,65),detail:'Purchase price distributed. Seller receives net proceeds after bond settlement.',complete:false},
+  ];
+  if (type === 'Sectional Title') {
+    steps.splice(5, 0, {title:'Body Corporate Clearance',date:addDays(today,25),detail:'Levy clearance certificate obtained from body corporate / managing agent.',complete:false});
+  }
+  document.getElementById('ct-timeline').innerHTML = steps.map(s => `
+    <div class="ct-step ${s.complete?'complete':''}">
+      <div class="ct-step-title">${s.title}</div>
+      <div class="ct-step-date">${s.date}</div>
+      <div class="ct-step-detail">${s.detail}</div>
+    </div>
+  `).join('');
+}
+function calcDuty(v) {
+  if (v <= 1100000) return 0;
+  if (v <= 1512500) return (v-1100000)*0.03;
+  if (v <= 2117500) return 12375+(v-1512500)*0.06;
+  if (v <= 2722500) return 48675+(v-2117500)*0.08;
+  if (v <= 12100000) return 97075+(v-2722500)*0.11;
+  return 1128600+(v-12100000)*0.13;
+}
+
+// ===== TOOL 4: CLIENT COMMS =====
+let selectedTemplate = null;
+function selectTemplate(type) {
+  selectedTemplate = type;
+  document.querySelectorAll('.cc-template-btn').forEach((b,i) => {
+    b.classList.toggle('selected', ['demand','progress','settlement','estate'][i]===type);
+  });
+  const fields = document.getElementById('cc-fields');
+  fields.classList.add('active');
+  const templates = {
+    demand: `<div class="cc-field"><label>Debtor Name</label><input id="cc-f1" placeholder="e.g., ABC Trading (Pty) Ltd"></div>
+      <div class="cc-field"><label>Amount Owing (R)</label><input id="cc-f2" placeholder="e.g., 450000"></div>
+      <div class="cc-field"><label>Nature of Debt</label><input id="cc-f3" placeholder="e.g., Unpaid loan agreement"></div>
+      <div class="cc-field"><label>Days Overdue</label><input id="cc-f4" placeholder="e.g., 90"></div>
+      <button class="cc-gen-btn" onclick="generateComm()">Generate Letter</button>`,
+    progress: `<div class="cc-field"><label>Client Name</label><input id="cc-f1" placeholder="e.g., Mr J van Niekerk"></div>
+      <div class="cc-field"><label>Matter Reference</label><input id="cc-f2" placeholder="e.g., JMS/2025/LIT/001"></div>
+      <div class="cc-field"><label>Current Status</label><textarea id="cc-f3" placeholder="Brief description of current status..."></textarea></div>
+      <div class="cc-field"><label>Next Steps</label><textarea id="cc-f4" placeholder="What happens next..."></textarea></div>
+      <button class="cc-gen-btn" onclick="generateComm()">Generate Update</button>`,
+    settlement: `<div class="cc-field"><label>Opposing Party</label><input id="cc-f1" placeholder="e.g., XYZ Holdings (Pty) Ltd"></div>
+      <div class="cc-field"><label>Original Claim (R)</label><input id="cc-f2" placeholder="e.g., 1200000"></div>
+      <div class="cc-field"><label>Settlement Amount (R)</label><input id="cc-f3" placeholder="e.g., 850000"></div>
+      <div class="cc-field"><label>Payment Terms</label><input id="cc-f4" placeholder="e.g., 3 monthly instalments"></div>
+      <button class="cc-gen-btn" onclick="generateComm()">Generate Proposal</button>`,
+    estate: `<div class="cc-field"><label>Deceased Name</label><input id="cc-f1" placeholder="e.g., Late Mr Johannes Pretorius"></div>
+      <div class="cc-field"><label>Estate Reference</label><input id="cc-f2" placeholder="e.g., Master's Ref 1234/2025"></div>
+      <div class="cc-field"><label>Beneficiary Name</label><input id="cc-f3" placeholder="e.g., Mrs Anna Pretorius"></div>
+      <div class="cc-field"><label>Estate Value (R)</label><input id="cc-f4" placeholder="e.g., 3500000"></div>
+      <button class="cc-gen-btn" onclick="generateComm()">Generate Notification</button>`
+  };
+  fields.innerHTML = templates[type];
+}
+function generateComm() {
+  const f1=document.getElementById('cc-f1')?.value||'[Party Name]';
+  const f2=document.getElementById('cc-f2')?.value||'[Reference]';
+  const f3=document.getElementById('cc-f3')?.value||'[Details]';
+  const f4=document.getElementById('cc-f4')?.value||'[Additional]';
+  const today=new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'});
+  const letters = {
+    demand: `JASON MICHAEL SMITH INC.
+ATTORNEYS, CONVEYANCERS AND NOTARIES
+Suite 1, 26 Baker Street, Rosebank, Johannesburg
+Tel: (011) 880-0000 | Ref: JMS/DEM/${new Date().getFullYear()}
+
+${today}
+
+WITHOUT PREJUDICE
+SENT VIA REGISTERED POST AND EMAIL
+
+The Directors
+${f1}
+[Address]
+
+Dear Sir/Madam
+
+RE: LETTER OF DEMAND -- OUTSTANDING AMOUNT OF R${parseInt(f2||0).toLocaleString()}.00
+
+1. We act on behalf of our client in the above matter and confirm that we are duly instructed to address this correspondence to you.
+
+2. Our client's records reflect that you are indebted to our client in the amount of R${parseInt(f2||0).toLocaleString()}.00 (${f3}) which amount has been outstanding for a period of ${f4} days.
+
+3. Despite previous demands for payment, the aforesaid amount remains outstanding.
+
+4. In terms of the National Credit Act 34 of 2005 (where applicable), and in compliance with section 129(1)(a), you are hereby notified that you are in default of your obligations.
+
+5. TAKE NOTICE that unless the full outstanding amount of R${parseInt(f2||0).toLocaleString()}.00, together with interest calculated at the prescribed rate, is paid within TEN (10) business days of the date of this letter, we have irrevocable instructions to:
+
+   (a) Institute legal proceedings against you without further notice;
+   (b) Claim payment of the capital amount together with interest and costs on an attorney and client scale;
+   (c) Apply for default judgment where applicable.
+
+6. We trust that this matter can be resolved without the necessity of litigation.
+
+Yours faithfully
+JASON MICHAEL SMITH INC.
+Per: Jason Smith
+Managing Director`,
+
+    progress: `JASON MICHAEL SMITH INC.
+ATTORNEYS, CONVEYANCERS AND NOTARIES
+Suite 1, 26 Baker Street, Rosebank, Johannesburg
+
+${today}
+
+PRIVATE AND CONFIDENTIAL
+
+${f1}
+[Address]
+
+Dear ${f1}
+
+RE: MATTER STATUS UPDATE -- REF: ${f2}
+
+Thank you for your continued trust in JMS Inc. Attorneys. Please find below an update on the current status of your matter.
+
+CURRENT STATUS:
+${f3}
+
+NEXT STEPS:
+${f4}
+
+Please do not hesitate to contact our offices should you require any further information or clarification regarding the above.
+
+We will continue to keep you updated on all material developments.
+
+Kind regards
+JASON MICHAEL SMITH INC.`,
+
+    settlement: `JASON MICHAEL SMITH INC.
+ATTORNEYS, CONVEYANCERS AND NOTARIES
+
+${today}
+
+WITHOUT PREJUDICE -- SETTLEMENT PROPOSAL
+
+[Opposing Attorney]
+[Address]
+
+Dear Colleagues
+
+RE: SETTLEMENT PROPOSAL -- [MATTER] v ${f1}
+
+We are instructed by our client to propose the following terms of settlement in full and final resolution of this matter:
+
+1. BACKGROUND
+   Our client's claim against your client amounts to R${parseInt(f2||0).toLocaleString()}.00.
+
+2. PROPOSED SETTLEMENT
+   Our client is prepared to accept payment of R${parseInt(f3||0).toLocaleString()}.00 in full and final settlement, subject to the following terms:
+
+   2.1 Payment of R${parseInt(f3||0).toLocaleString()}.00 to be made in ${f4};
+   2.2 Each party to bear their own costs;
+   2.3 Upon receipt of final payment, our client will file a notice of withdrawal.
+
+3. This offer remains open for acceptance for a period of FOURTEEN (14) days from the date hereof, failing which it shall lapse without further notice.
+
+We look forward to your client's response.
+
+Yours faithfully
+JASON MICHAEL SMITH INC.`,
+
+    estate: `JASON MICHAEL SMITH INC.
+ATTORNEYS, CONVEYANCERS AND NOTARIES
+
+${today}
+
+REGISTERED POST
+
+${f3}
+[Address]
+
+Dear ${f3}
+
+RE: DECEASED ESTATE -- ${f1}
+MASTER'S REFERENCE: ${f2}
+
+We have been appointed as the attorneys of record to administer the above deceased estate.
+
+We write to advise that you have been identified as a beneficiary of the estate of the ${f1}, with an estimated estate value of R${parseInt(f4||0).toLocaleString()}.00.
+
+In order to proceed with the administration, we kindly request that you furnish us with the following documentation within 21 days:
+
+   1. Certified copy of your Identity Document
+   2. Proof of residential address (not older than 3 months)
+   3. Banking details (certified by your bank)
+   4. SARS tax number
+
+The estate administration process is being conducted in terms of the Administration of Estates Act 66 of 1965, and we anticipate finalisation within 6-12 months, subject to the complexity of the estate.
+
+Should you have any queries, please do not hesitate to contact our offices.
+
+Yours faithfully
+JASON MICHAEL SMITH INC.
+Per: Thabo Thobela
+Director -- Wills and Estates Department`
+  };
+  const output = document.getElementById('cc-output');
+  output.textContent = letters[selectedTemplate];
+  output.classList.add('active');
+}
+
+// ===== TOOL 5: BILLABLE HOURS CHARTS =====
+let chartsInitialized = false;
+function initCharts() {
+  if (chartsInitialized) return;
+  chartsInitialized = true;
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  new Chart(document.getElementById('bh-chart-revenue'), {
+    type:'bar',
+    data:{labels:months,datasets:[
+      {label:'Litigation',data:[980,1100,1250,1050,1300,1180,1400,1350,1200,1500,1420,1600],backgroundColor:'rgba(99,102,241,.7)'},
+      {label:'Conveyancing',data:[450,520,480,600,550,620,580,640,700,680,720,750],backgroundColor:'rgba(236,72,153,.7)'},
+      {label:'Insolvency',data:[320,280,350,400,380,420,450,410,380,500,480,520],backgroundColor:'rgba(245,158,11,.7)'},
+      {label:'Commercial',data:[200,180,220,250,240,260,280,270,300,290,310,340],backgroundColor:'rgba(16,185,129,.7)'},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'rgba(255,255,255,.7)',font:{size:11}}}},scales:{x:{ticks:{color:'rgba(255,255,255,.5)'},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'rgba(255,255,255,.5)',callback:v=>'R'+v+'k'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  });
+  new Chart(document.getElementById('bh-chart-util'), {
+    type:'doughnut',
+    data:{labels:['Jason Smith','Grant Filippa','Kerry Vinokur','Michelle Da Costa','Melinda Van Der Walt','Thabo Thobela'],
+      datasets:[{data:[85,78,82,76,80,73],backgroundColor:['#6366f1','#ec4899','#f59e0b','#10b981','#8b5cf6','#06b6d4']}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'rgba(255,255,255,.7)',font:{size:10},padding:8}}}}
+  });
+}
+
+// ===== TOOL 6: LEGAL RESEARCH =====
+function legalResearch() {
+  const query = document.getElementById('lr-input').value || 'requirements for a valid will under SA law';
+  const output = document.getElementById('lr-output');
+  output.innerHTML = '<span class="lr-cursor"></span>';
+  const responses = {
+    default: `
+<div class="heading">== LEGAL RESEARCH RESULTS ==</div>
+<div class="heading">QUERY: "${query}"</div>
+
+<div class="heading">[RELEVANT LEGISLATION]</div>
+<div class="cite">* Wills Act 7 of 1953 -- s2(1)(a)</div>
+  Requirements for a valid will:
+  - The testator must be 16 years or older
+  - The will must be in writing
+  - Signed by the testator at the end thereof
+  - Signed in the presence of two competent witnesses
+  - Witnesses must sign in the presence of the testator and each other
+  - Each page must be signed by the testator and witnesses
+
+<div class="cite">* Administration of Estates Act 66 of 1965</div>
+  Governs the administration of both testate and intestate estates
+  Master of the High Court must approve the executor
+
+<div class="heading">[RELEVANT CASE LAW]</div>
+<div class="cite">* Ex parte Gill 2001 (2) SA 62 (W)</div>
+  Court confirmed strict compliance with s2(1)(a) formalities
+  Deviation from prescribed form renders will invalid
+
+<div class="cite">* Harlow v Becker 1998 (4) SA 639 (D)</div>
+  Court exercised s2(3) condonation to validate informal will
+  Key factor: clear testamentary intention of deceased
+
+<div class="cite">* Van Wetten v Strydom 2020 (2) SA 457 (GP)</div>
+  Electronic documents may constitute valid wills under s2(3)
+  Draft SMS accepted as expression of testamentary intent
+
+<div class="heading">[PRACTICAL RECOMMENDATIONS]</div>
+<div class="warn">! IMPORTANT: JMS Inc. should ensure all clients' wills:</div>
+  1. Strictly comply with s2(1)(a) formalities
+  2. Include a clause revoking all previous wills
+  3. Appoint both executor and alternative executor
+  4. Address residue of estate comprehensively
+  5. Consider massing/mutual will provisions for spouses
+  6. Include FICA-compliant identification of beneficiaries
+
+<div class="heading">[ANALYSIS COMPLETE -- ${new Date().toLocaleString('en-ZA')}]</div>`
+  };
+  const text = responses.default;
+  let i = 0;
+  const speed = 5;
+  function typeWriter() {
+    if (i < text.length) {
+      // Handle HTML tags - add them instantly
+      if (text[i] === '<') {
+        const end = text.indexOf('>', i);
+        output.innerHTML = text.substring(0, end + 1) + '<span class="lr-cursor"></span>';
+        i = end + 1;
+      } else {
+        output.innerHTML = text.substring(0, i + 1) + '<span class="lr-cursor"></span>';
+        i++;
+      }
+      setTimeout(typeWriter, speed);
+    }
+  }
+  typeWriter();
+}
+
+// ===== TOOL 7: PROPERTY CALCULATOR =====
+function calcTransfer() {
+  const price = parseInt(document.getElementById('pc-price').value) || 2500000;
+  const type = document.getElementById('pc-type').value;
+  const isVat = document.getElementById('pc-vat').value === 'Yes';
+  const bond = parseInt(document.getElementById('pc-bond').value) || 0;
+
+  const duty = isVat ? 0 : calcDuty(price);
+  // Guideline tariff (simplified)
+  const convFee = Math.max(price * 0.012, 8000);
+  const bondFee = bond > 0 ? Math.max(bond * 0.008, 6000) : 0;
+  const ratesClearance = type === 'Sectional Title' ? 2500 : 3500;
+  const deedsOffice = 1200;
+  const postage = 450;
+  const petties = 2500;
+  const ficaCost = 350;
+  const bodyCorpClearance = type === 'Sectional Title' ? 3500 : 0;
+  const vatAmount = isVat ? price * 0.15 : 0;
+  const total = duty + convFee + bondFee + ratesClearance + deedsOffice + postage + petties + ficaCost + bodyCorpClearance + vatAmount;
+
+  const fmt = v => 'R ' + v.toLocaleString('en-ZA', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const results = document.getElementById('pc-results');
+  results.classList.add('active');
+  let rows = [
+    ['Transfer Duty (SARS)', duty],
+    ['Conveyancing Fees', convFee],
+  ];
+  if (bond > 0) rows.push(['Bond Registration Fees', bondFee]);
+  rows.push(['Rates Clearance Certificate', ratesClearance]);
+  if (type === 'Sectional Title') rows.push(['Body Corporate Clearance', bodyCorpClearance]);
+  rows.push(['Deeds Office Levy', deedsOffice]);
+  rows.push(['Postage & Petties', postage + petties]);
+  rows.push(['FICA Compliance', ficaCost]);
+  if (isVat) rows.push(['VAT (15%)', vatAmount]);
+
+  results.innerHTML = rows.map(([item, amount]) =>
+    `<div class="pc-result-row"><span class="item">${item}</span><span class="amount">${fmt(amount)}</span></div>`
+  ).join('') + `<div class="pc-result-total"><span>Total Estimated Costs</span><span>${fmt(total)}</span></div>`;
+}
+
+// ===== TOOL 8: DECEASED ESTATE =====
+const estatePhases = [
+  {title:'Death & Initial Steps',items:[
+    {text:'Obtain death certificate from Department of Home Affairs',doc:'Required: BI-1663 Death Certificate'},
+    {text:'Locate original will (if any)',doc:'Check with attorney, bank safe deposit, Master\'s Office'},
+    {text:'Report estate to Master of the High Court within 14 days',doc:'Required: J294 Death Notice, death certificate, will'},
+    {text:'Appoint executor (nominated in will or by Master)',doc:'Required: J190 Acceptance of Trust as Executor'},
+    {text:'Obtain Letters of Executorship from Master',doc:'Master issues J238 Letters of Executorship'},
+  ]},
+  {title:'Asset Investigation & Inventory',items:[
+    {text:'Open estate bank account',doc:'Required: Letters of Executorship, executor ID'},
+    {text:'Identify and secure all assets (property, vehicles, investments)',doc:'Check Deeds Office, banks, insurers, SARS'},
+    {text:'Obtain asset valuations',doc:'Required: Sworn appraisals for immovable property'},
+    {text:'Identify all liabilities and creditors',doc:'Advertise in Government Gazette and local newspaper'},
+    {text:'Lodge inventory with Master (J243)',doc:'Required: J243 Inventory within 6 months'},
+  ]},
+  {title:'Liquidation & Distribution Account',items:[
+    {text:'Prepare Liquidation & Distribution Account',doc:'First & Final or First Account'},
+    {text:'Lodge account with Master for inspection',doc:'Master examines and approves for lying'},
+    {text:'Advertise account for inspection (21 days)',doc:'Government Gazette + local newspaper advertisement'},
+    {text:'Address any objections from creditors/beneficiaries',doc:'Respond within prescribed period'},
+    {text:'Obtain Master\'s directive for distribution',doc:'Master signs directive after lying period'},
+  ]},
+  {title:'Distribution & Finalisation',items:[
+    {text:'Pay all estate debts and administration costs',doc:'Including executor fees (max 3.5% of gross estate)'},
+    {text:'Transfer immovable property to beneficiaries',doc:'Lodge at Deeds Office via conveyancer'},
+    {text:'Distribute remaining assets per will/intestate succession',doc:'Obtain signed receipts from all beneficiaries'},
+    {text:'File final estate tax returns with SARS',doc:'Estate duty return if gross estate exceeds R3.5M'},
+    {text:'Lodge final account and close estate file',doc:'J277 Closure Certificate from Master'},
+  ]}
+];
+const deCard = document.getElementById('de-card');
+let completedItems = 0;
+const totalItems = estatePhases.reduce((s,p) => s + p.items.length, 0);
+
+deCard.innerHTML = `<div class="de-progress">${estatePhases.map((_,i) => `<div class="de-progress-step" data-phase="${i}"></div>`).join('')}</div>` +
+  estatePhases.map((phase, pi) => `
+    <div class="de-phase">
+      <div class="de-phase-title" onclick="togglePhase(${pi})">
+        <span class="num">${pi+1}</span>${phase.title}
+      </div>
+      <div class="de-checklist" id="de-phase-${pi}">${phase.items.map((item, ii) => `
+        <div class="de-check-item">
+          <input type="checkbox" onchange="updateEstateProgress()" id="de-${pi}-${ii}">
+          <div><div class="text">${item.text}</div><div class="doc">${item.doc}</div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+  `).join('') +
+  `<div class="de-status-bar"><span>Progress</span><span id="de-progress-text">0 of ${totalItems} steps completed</span></div>`;
+
+// Open first phase by default
+document.getElementById('de-phase-0').classList.add('open');
+document.querySelector('.de-progress-step').classList.add('active');
+
+function togglePhase(i) {
+  document.getElementById('de-phase-'+i).classList.toggle('open');
+}
+function updateEstateProgress() {
+  completedItems = document.querySelectorAll('.de-check-item input:checked').length;
+  document.getElementById('de-progress-text').textContent = `${completedItems} of ${totalItems} steps completed`;
+  estatePhases.forEach((phase, pi) => {
+    const checks = phase.items.length;
+    const done = document.querySelectorAll(`#de-phase-${pi} input:checked`).length;
+    document.querySelectorAll('.de-progress-step')[pi].classList.toggle('active', done > 0);
+  });
+}
+
+// ===== TOOL 9: COMPETITOR INTEL =====
+const firms = [
+  {name:'Werksmans Attorneys',size:'200+ attorneys',area:'Full service',revenue:'R800M+'},
+  {name:'ENSafrica',size:'600+ attorneys',area:'Pan-African',revenue:'R2.1B+'},
+  {name:'Cliffe Dekker Hofmeyr',size:'350+ attorneys',area:'Full service',revenue:'R1.2B+'},
+  {name:'Norton Rose Fulbright SA',size:'250+ attorneys',area:'Full service',revenue:'R950M+'},
+  {name:'Bowmans',size:'400+ attorneys',area:'Pan-African',revenue:'R1.5B+'},
+  {name:'Webber Wentzel',size:'300+ attorneys',area:'Full service',revenue:'R1.1B+'},
+  {name:'Dentons SA',size:'150+ attorneys',area:'Global network',revenue:'R600M+'},
+];
+document.getElementById('ci-firms').innerHTML = firms.map(f => `
+  <div class="ci-firm"><div><div class="ci-firm-name">${f.name}</div><div class="ci-firm-size">${f.area} | ${f.size}</div></div><div style="color:var(--gold);font-weight:600">${f.revenue}</div></div>
+`).join('');
+
+const feeBenchmarks = [
+  {area:'Banking Litigation',jms:2800,market:3500,color:'#6366f1'},
+  {area:'Insolvency',jms:2600,market:3200,color:'#ec4899'},
+  {area:'Conveyancing',jms:2200,market:2800,color:'#f59e0b'},
+  {area:'Commercial',jms:2500,market:3100,color:'#10b981'},
+  {area:'Estates',jms:1800,market:2400,color:'#8b5cf6'},
+];
+document.getElementById('ci-bars').innerHTML = feeBenchmarks.map(b => `
+  <div class="ci-bar-row"><div class="ci-bar-label">${b.area}</div>
+    <div class="ci-bar"><div class="ci-bar-fill" data-width="${b.jms/40}" style="background:${b.color}"></div></div>
+    <div class="ci-bar-val">R${b.jms}</div></div>
+  <div class="ci-bar-row" style="margin-bottom:8px"><div class="ci-bar-label" style="font-size:.7rem;color:#475569">Market avg</div>
+    <div class="ci-bar"><div class="ci-bar-fill" data-width="${b.market/40}" style="background:rgba(148,163,184,.3)"></div></div>
+    <div class="ci-bar-val" style="color:var(--slate)">R${b.market}</div></div>
+`).join('');
+
+let ciChartsInit = false;
+function initCICharts() {
+  if (ciChartsInit) return;
+  ciChartsInit = true;
+  new Chart(document.getElementById('ci-chart-share'), {
+    type:'pie',
+    data:{labels:['Litigation','Conveyancing','Insolvency','Commercial','Estates'],
+      datasets:[{data:[35,25,15,15,10],backgroundColor:['#6366f1','#ec4899','#f59e0b','#10b981','#8b5cf6']}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#94a3b8',font:{size:10}}}}}
+  });
+  new Chart(document.getElementById('ci-chart-sector'), {
+    type:'doughnut',
+    data:{labels:['Banking & Finance','Property & Real Estate','Mining & Resources','Retail & FMCG','Technology','Government'],
+      datasets:[{data:[30,22,18,12,10,8],backgroundColor:['#0ea5e9','#f59e0b','#6366f1','#ec4899','#10b981','#8b5cf6']}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#94a3b8',font:{size:10}}}}}
+  });
+  new Chart(document.getElementById('ci-chart-growth'), {
+    type:'line',
+    data:{labels:['2020','2021','2022','2023','2024','2025'],
+      datasets:[{label:'JMS Inc.',data:[8,12,15,18,22,28],borderColor:'var(--gold)',backgroundColor:'rgba(201,168,76,.1)',fill:true,tension:.4},
+        {label:'Market Avg',data:[5,6,8,10,12,14],borderColor:'#94a3b8',borderDash:[5,5],tension:.4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#94a3b8'}}},scales:{x:{ticks:{color:'#64748b'},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'#64748b',callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  });
+}
+
+// ===== TOOL 10: TEAM HUB =====
+const team = [
+  {name:'Jason Smith',role:'Managing Director',admitted:2001,areas:['Bank Litigation','Insolvency','Commercial Litigation','Commercial Drafting','Property'],cases:142,winRate:87,billable:1840,cpd:28,cpdTarget:30,education:'BCom, LLB, HDip Tax, AIPSA'},
+  {name:'Grant Filippa',role:'Director',admitted:2001,areas:['Bank Litigation','Insolvency','Commercial Litigation','Commercial Drafting'],cases:118,winRate:82,billable:1720,cpd:25,cpdTarget:30,education:'BA, LLB'},
+  {name:'Kerry Vinokur',role:'Director',admitted:2014,areas:['Bank Litigation','Insolvency','Commercial Litigation'],cases:95,winRate:79,billable:1680,cpd:30,cpdTarget:30,education:'BA, LLB'},
+  {name:'Michelle Da Costa',role:'Director',admitted:2005,areas:['Conveyancing','Property Transactions','Notarial Practice'],cases:230,winRate:96,billable:1900,cpd:27,cpdTarget:30,education:'BCom, LLB'},
+  {name:'Melinda Van Der Walt',role:'Director',admitted:2014,areas:['Banking Litigation','Insolvency','Commercial Litigation'],cases:88,winRate:81,billable:1650,cpd:22,cpdTarget:30,education:'LLB, LLM (Mercantile)'},
+  {name:'Thabo Thobela',role:'Director',admitted:2017,areas:['Bank Litigation','Commercial Litigation','Family Law','General Litigation'],cases:76,winRate:78,billable:1580,cpd:24,cpdTarget:30,education:'LLB'},
+];
+const colors = ['#fbbf24','#ec4899','#6366f1','#10b981','#f59e0b','#06b6d4'];
+document.getElementById('tp-grid').innerHTML = team.map((t, i) => `
+  <div class="tp-card">
+    <div class="tp-card-header">
+      <div><div class="tp-name">${t.name}</div><div style="font-size:.8rem;color:#666;margin-top:2px">${t.education}</div></div>
+      <span class="tp-role" style="background:${colors[i]}">${t.role}</span>
+    </div>
+    <div style="font-size:.8rem;color:#888">Admitted: ${t.admitted}</div>
+    <div class="tp-stats">
+      <div class="tp-stat"><div class="num">${t.cases}</div><div class="lbl">Matters</div></div>
+      <div class="tp-stat"><div class="num">${t.winRate}%</div><div class="lbl">Success Rate</div></div>
+      <div class="tp-stat"><div class="num">${t.billable}</div><div class="lbl">Hours (YTD)</div></div>
+      <div class="tp-stat"><div class="num">${t.cpd}/${t.cpdTarget}</div><div class="lbl">CPD Points</div></div>
+    </div>
+    <div class="tp-skills">${t.areas.map(a => `<span class="tp-skill">${a}</span>`).join('')}</div>
+    <div class="tp-cpd"><div class="tp-cpd-bar"><div class="tp-cpd-fill" style="width:${(t.cpd/t.cpdTarget*100)}%"></div></div><div class="tp-cpd-label">CPD Progress: ${t.cpd}/${t.cpdTarget} points</div></div>
+  </div>
+`).join('');
+
+// ===== SCROLL-TRIGGERED ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // Animate bar charts
+      entry.target.querySelectorAll('.ci-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      // Init charts when visible
+      if (entry.target.id === 'tool-5') initCharts();
+      if (entry.target.id === 'tool-9') initCICharts();
+    }
+  });
+}, {threshold: 0.2});
+sections.forEach(s => observer.observe(s));
+
+// Trigger initial scroll check
+window.dispatchEvent(new Event('scroll'));
+</script>
+</body>
+</html>
